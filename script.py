@@ -1,6 +1,7 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
+import joblib
 
 
 #file path
@@ -40,3 +41,8 @@ predictions
 accuracy=model.score(X_test,Y_test) 
 accuracy
 
+# Save the trained model to a file
+joblib.dump(model, 'car_price_model')
+
+# Load the model from the file
+loaded_model = joblib.load('car_price_model')
